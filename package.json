@@ -1,0 +1,30 @@
+{
+  "name": "workdesk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first full-stack productivity, project management, and engineering portfolio workspace backed by SQLite.",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,yellow \"npm.cmd run dev:api\" \"npm.cmd run dev:web\"",
+    "dev:api": "node --watch server/index.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "marked": "^15.0.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}
